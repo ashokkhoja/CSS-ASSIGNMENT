@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <button id="btn">light</button>
+      <p id="para"></p>
+   
+    <script>
+   let btn = document.getElementById("btn")
+let para = document.getElementById("para")
+
+btn.addEventListener("click", changeTheme)
+let isLight = true
+
+function changeTheme(){
+    if(isLight){
+        para.style.color = "white"
+        btn.style.color = "white"
+        btn.style.backgroundColor = "black"
+        btn.innerHTML = "Dark"
+        document.body.style.backgroundColor = "black"
+        isLight = false
+    }
+    else{
+        para.style.color = "black"
+        btn.innerHTML = "Light"
+        btn.style.color = "black"
+        btn.style.backgroundColor = "white"
+        document.body.style.backgroundColor = "white"
+        isLight = true
+    }
+}
+    </script>
+</body>
+</html>

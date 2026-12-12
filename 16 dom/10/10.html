@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Todo List</title>
+</head>
+<body>
+
+    <h1>Mini Todo List</h1>
+
+    <input type="text" id="task" placeholder="Enter your task">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        function addTask() {
+            let task = document.getElementById("task").value;
+
+            if (task === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.innerText = task;
+
+            let btn = document.createElement("button");
+            btn.innerText = "Delete";
+
+            btn.onclick = function() {
+                li.remove();
+            };
+
+            li.appendChild(btn);
+
+            document.getElementById("list").appendChild(li);
+
+            document.getElementById("task").value = "";
+        }
+    </script>
+
+</body>
+</html>

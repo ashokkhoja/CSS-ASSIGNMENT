@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="box">
+        <p>RAM RAM shyam govinda </p>
+      
+        <button class="btn">CLICK</button>
+    </div>
+    <script>
+        let box=document.getElementsByClassName("box")
+        console.log(box[0])
+        
+        let btn=document.getElementsByClassName("btn")
+        console.log(btn[0])
+
+        btn[0].addEventListener("click",function(){
+            box[0].style.color="orange"
+            box[0].innerHTML="GOOD MORNING EVERYONE!"
+            box[0].style.backgroundColor="red"
+        })
+
+    </script>
+</body>
+</html>

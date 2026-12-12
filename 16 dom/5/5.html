@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" class="f">
+    <button type="submit" class="bt">SUMBIT</button>
+    <h1 class="res"></h1>
+    <script>
+        let f=document.getElementsByClassName("f")
+        console.log(f[0])
+
+        let bt=document.getElementsByClassName("bt")
+        console.log(bt[0])
+
+        let res=document.getElementsByClassName("res")
+        console.log(res[0])
+
+        bt[0].addEventListener("click",function(){
+            res[0].innerHTML="Thank You"
+        })
+        
+
+    </script>
+
+
+</body>
+</html>

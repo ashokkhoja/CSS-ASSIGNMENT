@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="sub">-</button>
+    <p id="counter">0</p>
+    <button id="add">+</button>
+    <button id="reset">Reset</button>
+    <script>
+        let counter = document.getElementById("counter");
+        let addButton = document.getElementById("add");
+        let subButton = document.getElementById("sub");
+        let count = 0
+        addButton.addEventListener("click", function() {
+            count++
+            counter.innerText = count
+        });
+        subButton.addEventListener("click", function() {
+            if (count > 0){
+                count--
+                counter.innerText = count
+            }
+        });
+        let resetButton = document.getElementById("reset");
+        resetButton.addEventListener("click", function() {
+            count = 0
+            counter.innerText = count
+        });
+    </script>
+</body>
+</html>
