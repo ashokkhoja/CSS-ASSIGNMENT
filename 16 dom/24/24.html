@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .div{
+            height: 50px;
+            width: 50px;
+            border: 1px solid;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="div"></div><br>
+    <button class="btn">click</button>
+    <script>
+        let div=document.getElementsByClassName("div")
+        console.log("div[0]")
+        let btn=document.getElementsByClassName("btn")
+        console.log(btn[0])
+
+        let isbtn=true
+
+        btn[0].addEventListener("click",function(){
+            if(isbtn===true){
+                div[0].style.backgroundColor="green"
+                div[0].innerHTML="Online"
+                isbtn=false
+            }else{
+                div[0].innerHTML="offline"
+                div[0].style.backgroundColor="grey"
+                isbtn=true
+            }
+        })
+    </script>
+</body>
+</html>

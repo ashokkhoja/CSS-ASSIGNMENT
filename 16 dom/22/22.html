@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button class="btn">Show</button>
+    <script>
+        let btn=document.getElementsByClassName("btn")
+        console.log(btn[0])
+        let button=true
+        btn[0].addEventListener("click",function(){
+            if(true===button){
+                btn[0].innerHTML="Show"
+                btn[0].style.backgroundColor="yellow"
+                button=false
+
+            }else{
+                 btn[0].innerHTML="Hide"
+                 btn[0].style.backgroundColor="red"
+                 button=true
+            }
+        })
+    </script>
+</body>
+</html>

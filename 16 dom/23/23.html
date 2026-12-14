@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="div"></div>
+    <button class="btn">click</button>
+    <script>
+    let div=document.getElementsByClassName("div")
+    console.log(div[0])
+    let btn=document.getElementsByClassName("btn")
+    console.log(btn[0])
+    let isbt=true
+    
+    btn[0].addEventListener("click",function(){
+        if(isbt===true){
+            div[0].innerHTML="Meassage was successfully!"
+            div[0].style.color="green"
+            isbt=false
+
+        }
+        else{
+            div[0].innerHTML="Wrong in error"
+            div[0].style.color="red"
+            isbt=true
+        }
+    })
+
+    </script>
+</body>
+</html>
