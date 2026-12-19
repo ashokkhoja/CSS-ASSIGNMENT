@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+</head>
+<body>
+
+    <h2>My Todo App</h2>
+
+    <input type="text" id="todoInput" placeholder="Enter todo">
+    <button onclick="addTodo()">Add</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+        function getTodos() {
+            return JSON.parse(localStorage.getItem("todos")) || [];
+        }
+
+        function saveTodos(todos) {
+            localStorage.setItem("todos", JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            const input = document.getElementById("todoInput");
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            const todos = getTodos();
+
+            todos.push({
+                id: Date.now(),
+                title: text,
+                completed: false
+            });
+
+            saveTodos(todos);
+            input.value = "";
+
+            displayTodos();
+        }
+
+        function toggleTodo(id) {
+            const todos = getTodos();
+
+            const updatedTodos = todos.map(todo => {
+                if (todo.id === id) {
+                    todo.completed = !todo.completed;
+                }
+
+                return todo;
+            });
+
+            saveTodos(updatedTodos);
+            displayTodos();
+        }
+
+        function deleteTodo(id) {
+            const todos = getTodos();
+
+            const updatedTodos = todos.filter(
+                todo => todo.id !== id
+            );
+
+            saveTodos(updatedTodos);
+            displayTodos();
+        }
+
+        function displayTodos() {
+            const list = document.getElementById("todoList");
+            const todos = getTodos();
+
+            list.innerHTML = "";
+
+            todos.forEach(todo => {
+                const li = document.createElement("li");
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = todo.completed;
+
+                checkbox.addEventListener("change", () => {
+                    toggleTodo(todo.id);
+                });
+
+                const span = document.createElement("span");
+                span.textContent = todo.title;
+
+                if (todo.completed) {
+                    span.style.textDecoration = "line-through";
+                }
+
+                const button = document.createElement("button");
+                button.textContent = "Delete";
+
+                button.addEventListener("click", () => {
+                    deleteTodo(todo.id);
+                });
+
+                li.append(checkbox, span, button);
+                list.appendChild(li);
+            });
+        }
+
+        displayTodos();
+    </script>
+
+</body>
+</html>

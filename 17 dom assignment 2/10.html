@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remember Me</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter email"
+        >
+
+        <br><br>
+
+        <input type="checkbox" id="remember">
+        <label>Remember Me</label>
+
+        <br><br>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <script>
+        const emailInput = document.getElementById("email");
+        const remember = document.getElementById("remember");
+
+        // Restore saved email
+        const savedEmail = localStorage.getItem("email");
+
+        if (savedEmail) {
+            emailInput.value = savedEmail;
+            remember.checked = true;
+        }
+
+        // Handle login
+        document.getElementById("loginForm")
+            .addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                if (remember.checked) {
+                    localStorage.setItem(
+                        "email",
+                        emailInput.value
+                    );
+                } else {
+                    localStorage.removeItem("email");
+                }
+
+                alert("Login form submitted!");
+            });
+    </script>
+
+</body>
+</html>

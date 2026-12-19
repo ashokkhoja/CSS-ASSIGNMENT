@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Save Form</title>
+</head>
+<body>
+
+    <h2>Contact Form</h2>
+
+    <form id="myForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter name"
+        >
+
+        <br><br>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter email"
+        >
+
+        <br><br>
+
+        <textarea
+            id="message"
+            placeholder="Enter message"
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const messageInput = document.getElementById("message");
+
+        // Restore draft on page load
+        const draft = JSON.parse(
+            localStorage.getItem("formDraft")
+        ) || {};
+
+        nameInput.value = draft.name || "";
+        emailInput.value = draft.email || "";
+        messageInput.value = draft.message || "";
+
+        // Save draft
+        function saveDraft() {
+            const formData = {
+                name: nameInput.value,
+                email: emailInput.value,
+                message: messageInput.value
+            };
+
+            localStorage.setItem(
+                "formDraft",
+                JSON.stringify(formData)
+            );
+        }
+
+        // Auto-save whenever user types
+        nameInput.addEventListener("input", saveDraft);
+        emailInput.addEventListener("input", saveDraft);
+        messageInput.addEventListener("input", saveDraft);
+
+        // Submit form
+        document.getElementById("myForm")
+            .addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                alert("Form submitted!");
+
+                localStorage.removeItem("formDraft");
+
+                this.reset();
+            });
+    </script>
+
+</body>
+</html>

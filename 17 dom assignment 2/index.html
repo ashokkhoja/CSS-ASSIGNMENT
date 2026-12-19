@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Q=1
+
+localStorage.setItem("theme", "dark");
+
+
+const theme = localStorage.getItem("theme");
+
+console.log(theme); 
+
+// Q=2
+function saveUsername(name) {
+    localStorage.setItem("username", name);
+}
+function getUsername() {
+    return localStorage.getItem("username");
+}
+saveUsername("Rahul");
+console.log(getUsername());
+
+// Q=3
+
+
+localStorage.setItem("age", JSON.stringify(25));
+localStorage.setItem("isLoggedIn", JSON.stringify(true));
+const age = JSON.parse(localStorage.getItem("age"));
+const isLoggedIn = JSON.parse(localStorage.getItem("isLoggedIn"));
+console.log(age);        
+console.log(typeof age); 
+console.log(isLoggedIn);        
+console.log(typeof isLoggedIn); 
+
+// Q=4
+localStorage.removeItem("theme");
+
+// Q=5
+
+localStorage.clear();
+
+// Q=6
+
+function saveTodos(todosArray) {
+    localStorage.setItem("todos", JSON.stringify(todosArray));
+}
+
+function getTodos() {
+    return JSON.parse(localStorage.getItem("todos")) || [];
+}
+
+// Example
+const todos = [
+    { id: 1, title: "Learn JavaScript", completed: false },
+    { id: 2, title: "Practice LocalStorage", completed: true }
+];
+
+saveTodos(todos);
+
+console.log(getTodos());
+
+
+
+
+    </script>
+</body>
+</html>
+
